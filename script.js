@@ -113,15 +113,14 @@ async function cautaPokemon(interogare) {
     // 1. Conversie sigură la string ÎNAINTE de orice operație pe string
     const query = String(interogare ?? '').trim().toLowerCase();
 
-    console.log(`[PokéAPI Explorer] Pornire căutare pentru: "${query}"`);
-
     if (!query) {
         seteazaEroare('Introdu un nume sau un ID de Pokémon.');
         console.error('[PokéAPI Explorer] Eroare: interogare goală.');
         return;
     }
 
-    const url = `${API_BASE}${query}`;
+    const url = `${API_BASE}${encodeURIComponent(query)}`;
+    console.log('[PokéAPI Explorer] Pornire cerere către:', url);
 
     seteazaLoading();
 
@@ -137,13 +136,17 @@ async function cautaPokemon(interogare) {
         }
 
         const pokemon = await response.json();
+        console.log('[PokéAPI Explorer] Date primite cu succes:', pokemon);
         populeazaDOM(pokemon);
         clearMesaj();
-        console.log(`[PokéAPI Explorer] Succes: ${pokemon.name} (ID ${pokemon.id}) încărcat.`);
     } catch (eroare) {
-        // 3. Log detaliat + mesaj prietenos în UI
-        console.error('[PokéAPI Explorer] Eroare la fetch:', eroare);
-        seteazaEroare(`Nu am putut găsi Pokémon-ul „${query}”. Verifică numele sau ID-ul.`);
+        // 3. Log detaliat + mesaj prietenos separat pentru Offline vs. 404
+        console.error('[PokéAPI Explorer] Eroare la preluare:', eroare);
+        if (eroare instanceof TypeError) {
+            seteazaEroare('Eroare de rețea. Verifică conexiunea la internet și încearcă din nou.');
+        } else {
+            seteazaEroare(`Nu am putut găsi Pokémon-ul „${query}”. Verifică numele sau ID-ul.`);
+        }
     } finally {
         // 4. Reactivăm butoanele indiferent de rezultat (succes, 404, offline etc.)
         butonCauta.disabled = false;
