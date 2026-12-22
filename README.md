@@ -38,3 +38,10 @@ ina-tema2--api-Mihail-Dadim/
 ## Endpoint utilizat
 
 - `GET https://pokeapi.co/api/v2/pokemon/{nume|id}`
+
+## Autor și API integrat
+
+**Student:** Dadîm Mihail (FIESC – USV, Calculatoare DUAL, grupa C Dual 3111Da)
+**Disciplina:** Informatică Aplicată (InA) – Tema 2
+**API integrat:** [PokéAPI](https://pokeapi.co/) (`https://pokeapi.co/api/v2/pokemon/{nume|id}`)
+**Repository:** `https://github.com/mihaildadim-usv/ina-tema2--api-Mihail-Dadim`
