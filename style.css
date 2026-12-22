@@ -1,0 +1,371 @@
+/* ============================
+   Reset & bază
+   ============================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #ef4444;
+    --accent-hover: #dc2626;
+    --secondary: #3b82f6;
+    --secondary-hover: #2563eb;
+    --radius: 18px;
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    --font: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(239, 68, 68, 0.18), transparent 45%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ============================
+   Card centrat (main)
+   ============================ */
+header {
+    max-width: 640px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.descriere {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+main {
+    width: 100%;
+    max-width: 680px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0 auto;
+}
+
+/* ============================
+   Panou căutare
+   ============================ */
+.panou-cautare {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+#input-cautare {
+    flex: 1 1 220px;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: #0f172a;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#input-cautare::placeholder {
+    color: var(--text-muted);
+}
+
+#input-cautare:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* ============================
+   Butoane
+   ============================ */
+button {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#buton-cauta {
+    background: var(--accent);
+}
+
+#buton-cauta:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+#buton-aleatoriu {
+    background: var(--secondary);
+}
+
+#buton-aleatoriu:hover {
+    background: var(--secondary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* ============================
+   Zona mesaje: Loading / Eroare
+   ============================ */
+.mesaje {
+    min-height: 0;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0;
+    border-radius: 12px;
+    transition: padding 0.25s ease, background 0.25s ease;
+}
+
+.mesaje:empty {
+    display: none;
+}
+
+/* Loading */
+.mesaje.loading {
+    padding: 0.85rem 1rem;
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    border: 1px dashed rgba(59, 130, 246, 0.5);
+}
+
+.mesaje.loading::before {
+    content: '⏳ ';
+    display: inline-block;
+    animation: pulsa 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsa {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+/* Eroare */
+.mesaje.eroare {
+    padding: 0.85rem 1rem;
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    border: 1px dashed rgba(239, 68, 68, 0.55);
+}
+
+.mesaje.eroare::before {
+    content: '⚠️ ';
+}
+
+/* Succes opțional */
+.mesaje.succes {
+    padding: 0.85rem 1rem;
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px dashed rgba(34, 197, 94, 0.55);
+}
+
+/* ============================
+   Container imagine Pokémon
+   ============================ */
+.container-imagine {
+    display: flex;
+    justify-content: center;
+}
+
+.imagine-pokemon {
+    width: 220px;
+    height: 220px;
+    border-radius: var(--radius);
+    background: radial-gradient(circle at center, #334155, #1e293b);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+#pokemon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 0.3s ease;
+}
+
+#pokemon-img:hover {
+    transform: scale(1.06);
+}
+
+/* ============================
+   Nume + badge-uri tipuri
+   ============================ */
+.info-pokemon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.nume-pokemon {
+    font-size: 1.4rem;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.badge-tipuri {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 1.9rem;
+}
+
+.badge-tip {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #fff;
+    background: var(--card-border);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ============================
+   Tabel detalii
+   ============================ */
+.tabel-detalii {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tabel-pokemon {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1px solid var(--card-border);
+    text-align: center;
+}
+
+#tabel-pokemon thead {
+    background: #334155;
+}
+
+#tabel-pokemon th,
+#tabel-pokemon td {
+    padding: 0.85rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+#tabel-pokemon th {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.6px;
+    color: var(--text);
+    border-bottom: 1px solid var(--card-border);
+}
+
+#tabel-pokemon td {
+    color: var(--text);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+#tabel-pokemon tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#tabel-pokemon tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+}
+
+/* ============================
+   Responsive
+   ============================ */
+@media (max-width: 520px) {
+    body {
+        padding: 1rem 0.6rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        padding: 1.25rem;
+        gap: 1.1rem;
+    }
+
+    .panou-cautare {
+        flex-direction: column;
+    }
+
+    #input-cautare,
+    button {
+        width: 100%;
+    }
+
+    .imagine-pokemon {
+        width: 170px;
+        height: 170px;
+    }
+
+    #tabel-pokemon th,
+    #tabel-pokemon td {
+        padding: 0.6rem 0.35rem;
+        font-size: 0.78rem;
+    }
+
+    .nume-pokemon {
+        font-size: 1.15rem;
+    }
+}

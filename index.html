@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéAPI Explorer | Caută & Descoperă</title>
+    <!-- Legătura către fișierul CSS extern -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🔍 PokéAPI Explorer</h1>
+        <p class="descriere">
+            Caută orice Pokémon după nume sau ID și află detalii esențiale: imagine, tipuri, înălțime, greutate și experiență de bază.
+            Folosește butonul „Aleatoriu” pentru o surpriză!
+        </p>
+    </header>
+
+    <main>
+        <!-- Zona de căutare: input + butoane -->
+        <section class="panou-cautare">
+            <input type="text" id="input-cautare" placeholder="Introdu numele sau ID-ul (ex: pikachu, 25)" autocomplete="off">
+            <button id="buton-cauta">Caută</button>
+            <button id="buton-aleatoriu">Aleatoriu</button>
+        </section>
+
+        <!-- Zona de mesaje: Loading / Eroare -->
+        <div id="zona-mesaje" class="mesaje" aria-live="polite">
+            <!-- Conținutul va fi injectat din script.js -->
+        </div>
+
+        <!-- Container pentru imaginea Pokémon-ului (cu fallback SVG) -->
+        <section class="container-imagine">
+            <div id="imagine-pokemon" class="imagine-pokemon">
+                <!-- Imaginea oficială sau fallback-ul SVG va fi inserat aici -->
+                <img id="pokemon-img" src="" alt="Imagine Pokémon" 
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 viewBox=%220 0 300 300%22><rect width=%22300%22 height=%22300%22 fill=%22%23f0f0f0%22 rx=%2220%22/><text x=%22150%22 y=%22160%22 font-family=%22Arial%22 font-size=%2220%22 fill=%22%23666%22 text-anchor=%22middle%22>Imagine indisponibilă</text></svg>'">
+            </div>
+        </section>
+
+        <!-- Numele Pokémon-ului + badge-uri pentru tipuri -->
+        <section class="info-pokemon">
+            <h2 id="nume-pokemon" class="nume-pokemon">—</h2>
+            <div id="badge-tipuri" class="badge-tipuri" aria-label="Tipuri Pokémon">
+                <!-- Badge-urile pentru tipuri vor fi injectate din script.js -->
+            </div>
+        </section>
+
+        <!-- Tabel cu detalii: ID, Înălțime, Greutate, Experiență de bază, Tip(uri) -->
+        <section class="tabel-detalii">
+            <table id="tabel-pokemon">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Înălțime</th>
+                        <th>Greutate</th>
+                        <th>Experiență de bază</th>
+                        <th>Tip(uri)</th>
+                    </tr>
+                </thead>
+                <tbody id="corp-tabel">
+                    <!-- Rândul cu date va fi populat din script.js -->
+                    <tr>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Legătura către fișierul JavaScript extern -->
+    <script src="script.js"></script>
+</body>
+</html>
